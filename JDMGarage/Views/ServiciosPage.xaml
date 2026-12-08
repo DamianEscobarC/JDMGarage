@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:JDMGarage.ViewModels"
+    xmlns:models="clr-namespace:JDMGarage.Models"
+    xmlns:behaviors="clr-namespace:JDMGarage.Behaviors"
+    x:Class="JDMGarage.Views.ServiciosPage"
+    x:DataType="vm:ServiciosViewModel"
+    x:Name="PaginaServicios"
+    BackgroundColor="#101010"
+    Title="Servicios"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingCommandBehavior
+            Command="{Binding BindingContext.CargarDatosCommand,
+            Source={x:Reference PaginaServicios},
+            x:DataType={x:Null}}"/>
+    </ContentPage.Behaviors>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="12">
+
+        <Label Grid.Row="0"
+               Text="GESTIÓN DE SERVICIOS"
+               FontSize="28"
+               FontAttributes="Bold,Italic"
+               TextColor="#EF3038"/>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#202020"
+                Stroke="#333333"
+                StrokeShape="RoundRectangle 10"
+                Padding="15">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Datos del servicio"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Entry Placeholder="Nombre del servicio"
+                       Text="{Binding Nombre}"
+                       IsEnabled="{Binding NoEstaOcupado}"
+                       BackgroundColor="#151515"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="White"/>
+
+                <Editor Placeholder="Descripción del servicio"
+                        Text="{Binding Descripcion}"
+                        IsEnabled="{Binding NoEstaOcupado}"
+                        BackgroundColor="#151515"
+                        PlaceholderColor="#AAAAAA"
+                        TextColor="White"
+                        HeightRequest="80"/>
+
+                <Entry Placeholder="Precio base (CLP)"
+                       Text="{Binding PrecioBase}"
+                       IsEnabled="{Binding NoEstaOcupado}"
+                       Keyboard="Numeric"
+                       BackgroundColor="#151515"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="White"/>
+
+                <Grid ColumnDefinitions="2*,*"
+                      ColumnSpacing="10">
+
+                    <Button Text="Guardar servicio"
+                            Command="{Binding GuardarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#C71925"
+                            TextColor="White"/>
+
+                    <Button Grid.Column="1"
+                            Text="Limpiar"
+                            Command="{Binding LimpiarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#383838"
+                            TextColor="White"/>
+
+                </Grid>
+
+                <Label Text="{Binding Mensaje}"
+                       TextColor="#FFB86C"/>
+
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="#EF3038"
+                    HeightRequest="25"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <SearchBar Grid.Row="2"
+                   Placeholder="Buscar servicio..."
+                   Text="{Binding Busqueda}"
+                   IsEnabled="{Binding NoEstaOcupado}"
+                   BackgroundColor="#202020"
+                   PlaceholderColor="#AAAAAA"
+                   TextColor="White"/>
+
+        <Label Grid.Row="3"
+               Text="Servicios registrados"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="White"/>
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Servicios}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="No se encontraron servicios."
+                       TextColor="#AAAAAA"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Servicio">
+
+                    <Border BackgroundColor="#202020"
+                            Stroke="#333333"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="15"
+                            Margin="0,0,0,8">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              ColumnSpacing="10">
+
+                            <VerticalStackLayout Spacing="5">
+
+                                <Label Text="{Binding Nombre}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="White"/>
+
+                                <Label Text="{Binding Descripcion}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding PrecioBase,
+                                       StringFormat='${0:N0} CLP'}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="#EF3038"/>
+
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Editar"
+                                    BackgroundColor="#383838"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaServicios},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EditarCommand,
+                                    Source={x:Reference PaginaServicios},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Grid.Column="2"
+                                    Text="Eliminar"
+                                    BackgroundColor="#8B151D"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaServicios},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EliminarCommand,
+                                    Source={x:Reference PaginaServicios},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

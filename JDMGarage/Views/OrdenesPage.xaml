@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:JDMGarage.ViewModels"
+    xmlns:models="clr-namespace:JDMGarage.Models"
+    xmlns:behaviors="clr-namespace:JDMGarage.Behaviors"
+    x:Class="JDMGarage.Views.OrdenesPage"
+    x:DataType="vm:OrdenesViewModel"
+    x:Name="PaginaOrdenes"
+    BackgroundColor="#101010"
+    Title="Órdenes"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingCommandBehavior
+            Command="{Binding BindingContext.CargarDatosCommand,
+            Source={x:Reference PaginaOrdenes},
+            x:DataType={x:Null}}"/>
+    </ContentPage.Behaviors>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="12">
+
+        <Label Grid.Row="0"
+               Text="ÓRDENES DE TRABAJO"
+               FontSize="28"
+               FontAttributes="Bold,Italic"
+               TextColor="#EF3038"/>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#202020"
+                Stroke="#333333"
+                StrokeShape="RoundRectangle 10"
+                Padding="15">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Datos de la orden"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Picker Title="Seleccionar vehículo"
+                        ItemsSource="{Binding Vehiculos}"
+                        SelectedItem="{Binding VehiculoSeleccionado}"
+                        ItemDisplayBinding="{Binding NombreCompleto,
+                        x:DataType=models:Vehiculo}"
+                        IsEnabled="{Binding NoEstaOcupado}"
+                        BackgroundColor="#151515"
+                        TextColor="White"
+                        TitleColor="#AAAAAA"/>
+
+                <Picker Title="Seleccionar servicio"
+                        ItemsSource="{Binding Servicios}"
+                        SelectedItem="{Binding ServicioSeleccionado}"
+                        ItemDisplayBinding="{Binding Nombre,
+                        x:DataType=models:Servicio}"
+                        IsEnabled="{Binding NoEstaOcupado}"
+                        BackgroundColor="#151515"
+                        TextColor="White"
+                        TitleColor="#AAAAAA"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+
+                    <VerticalStackLayout Spacing="4">
+
+                        <Label Text="Fecha de ingreso"
+                               TextColor="#AAAAAA"/>
+
+                        <DatePicker Date="{Binding FechaIngreso}"
+                                    IsEnabled="{Binding NoEstaOcupado}"
+                                    Format="dd/MM/yyyy"
+                                    BackgroundColor="#151515"
+                                    TextColor="White"/>
+
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="4">
+
+                        <Label Text="Estado"
+                               TextColor="#AAAAAA"/>
+
+                        <Picker ItemsSource="{Binding Estados}"
+                                SelectedItem="{Binding Estado}"
+                                IsEnabled="{Binding NoEstaOcupado}"
+                                BackgroundColor="#151515"
+                                TextColor="White"/>
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <Entry Placeholder="Costo total (CLP)"
+                       Text="{Binding CostoTotal}"
+                       IsEnabled="{Binding NoEstaOcupado}"
+                       Keyboard="Numeric"
+                       BackgroundColor="#151515"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="White"/>
+
+                <Editor Placeholder="Observaciones"
+                        Text="{Binding Observaciones}"
+                        IsEnabled="{Binding NoEstaOcupado}"
+                        HeightRequest="65"
+                        BackgroundColor="#151515"
+                        PlaceholderColor="#AAAAAA"
+                        TextColor="White"/>
+
+                <Grid ColumnDefinitions="2*,*"
+                      ColumnSpacing="10">
+
+                    <Button Text="Guardar orden"
+                            Command="{Binding GuardarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#C71925"
+                            TextColor="White"/>
+
+                    <Button Grid.Column="1"
+                            Text="Limpiar"
+                            Command="{Binding LimpiarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#383838"
+                            TextColor="White"/>
+
+                </Grid>
+
+                <Label Text="{Binding Mensaje}"
+                       TextColor="#FFB86C"/>
+
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="#EF3038"
+                    HeightRequest="25"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="2*,*"
+              ColumnSpacing="10">
+
+            <SearchBar Placeholder="Buscar orden..."
+                       Text="{Binding Busqueda}"
+                       IsEnabled="{Binding NoEstaOcupado}"
+                       BackgroundColor="#202020"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="White"/>
+
+            <Picker Grid.Column="1"
+                    Title="Filtrar por estado"
+                    ItemsSource="{Binding FiltrosEstado}"
+                    SelectedItem="{Binding FiltroEstado}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    BackgroundColor="#202020"
+                    TextColor="White"
+                    TitleColor="#AAAAAA"/>
+
+        </Grid>
+
+        <Label Grid.Row="3"
+               Text="Órdenes registradas"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="White"/>
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Ordenes}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="No se encontraron órdenes."
+                       TextColor="#AAAAAA"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:OrdenTrabajo">
+
+                    <Border BackgroundColor="#202020"
+                            Stroke="#333333"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="15"
+                            Margin="0,0,0,8">
+
+                        <Grid RowDefinitions="Auto,Auto,Auto"
+                              ColumnDefinitions="*,Auto,Auto"
+                              RowSpacing="8"
+                              ColumnSpacing="10">
+
+                            <Label Text="{Binding IdOrden,
+                                   StringFormat='ORDEN #{0:D3}'}"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#AAAAAA"/>
+
+                            <Label Grid.Column="1"
+                                   Grid.ColumnSpan="2"
+                                   Text="{Binding Estado}"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="End"
+                                   TextColor="#AAAAAA">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Estado}"
+                                                 Value="Pendiente">
+                                        <Setter Property="TextColor"
+                                                Value="#60A5FA"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Estado}"
+                                                 Value="En proceso">
+                                        <Setter Property="TextColor"
+                                                Value="#EAB308"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Estado}"
+                                                 Value="Completado">
+                                        <Setter Property="TextColor"
+                                                Value="#22C55E"/>
+                                    </DataTrigger>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding Estado}"
+                                                 Value="Cancelado">
+                                        <Setter Property="TextColor"
+                                                Value="#EF3038"/>
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                            <VerticalStackLayout Grid.Row="1"
+                                                 Grid.ColumnSpan="3"
+                                                 Spacing="5">
+
+                                <Label Text="{Binding Vehiculo.NombreCompleto}"
+                                       FontSize="18"
+                                       FontAttributes="Bold"
+                                       TextColor="White"/>
+
+                                <Label Text="{Binding Servicio.Nombre,
+                                       StringFormat='Servicio: {0}'}"
+                                       TextColor="#DDDDDD"/>
+
+                                <Label Text="{Binding Vehiculo.Cliente.NombreCompleto,
+                                       StringFormat='Cliente: {0}'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding FechaIngreso,
+                                       StringFormat='Ingreso: {0:dd/MM/yyyy}'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Observaciones}"
+                                       TextColor="#AAAAAA"/>
+
+                            </VerticalStackLayout>
+
+                            <Label Grid.Row="2"
+                                   Text="{Binding CostoTotal,
+                                   StringFormat='${0:N0} CLP'}"
+                                   FontSize="20"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center"
+                                   TextColor="#EF3038"/>
+
+                            <Button Grid.Row="2"
+                                    Grid.Column="1"
+                                    Text="Editar"
+                                    BackgroundColor="#383838"
+                                    TextColor="White"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaOrdenes},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EditarCommand,
+                                    Source={x:Reference PaginaOrdenes},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Grid.Row="2"
+                                    Grid.Column="2"
+                                    Text="Eliminar"
+                                    BackgroundColor="#8B151D"
+                                    TextColor="White"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaOrdenes},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EliminarCommand,
+                                    Source={x:Reference PaginaOrdenes},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

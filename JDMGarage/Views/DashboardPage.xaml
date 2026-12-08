@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:JDMGarage.ViewModels"
+    xmlns:behaviors="clr-namespace:JDMGarage.Behaviors"
+    x:Class="JDMGarage.Views.DashboardPage"
+    x:DataType="vm:DashboardViewModel"
+    x:Name="PaginaDashboard"
+    BackgroundColor="#101010"
+    Shell.NavBarIsVisible="False"
+    Title="Inicio">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingCommandBehavior
+            Command="{Binding BindingContext.CargarDatosCommand,
+            Source={x:Reference PaginaDashboard},
+            x:DataType={x:Null}}"/>
+    </ContentPage.Behaviors>
+
+    <ScrollView>
+
+        <VerticalStackLayout Padding="20"
+                             Spacing="15">
+
+            <Label Text="JDM GARAGE"
+                   FontSize="36"
+                   FontAttributes="Bold,Italic"
+                   TextColor="#EF3038"/>
+
+            <Label Text="JAPANESE PERFORMANCE WORKSHOP"
+                   FontSize="12"
+                   TextColor="#AAAAAA"
+                   CharacterSpacing="2"/>
+
+            <Border BackgroundColor="#202020"
+                    Stroke="#333333"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="12">
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label Text="{Binding EstadoConexion}"
+                           TextColor="#AAAAAA"
+                           VerticalOptions="Center">
+
+                        <Label.Triggers>
+
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding EstadoConexion}"
+                                         Value="MySQL conectado">
+                                <Setter Property="TextColor"
+                                        Value="#22C55E"/>
+                            </DataTrigger>
+
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding EstadoConexion}"
+                                         Value="MySQL desconectado">
+                                <Setter Property="TextColor"
+                                        Value="#EF3038"/>
+                            </DataTrigger>
+
+                        </Label.Triggers>
+
+                    </Label>
+
+                    <ActivityIndicator
+                        Grid.Column="1"
+                        IsRunning="{Binding IsBusy}"
+                        IsVisible="{Binding IsBusy}"
+                        Color="#EF3038"
+                        WidthRequest="25"
+                        HeightRequest="25"/>
+
+                </Grid>
+
+            </Border>
+
+            <Label Text="Resumen del taller"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10">
+
+                <Border BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="18">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="CLIENTES"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding TotalClientes}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#EF3038"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="18">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="VEHÍCULOS"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding TotalVehiculos}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#EF3038"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="18">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="SERVICIOS"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding TotalServicios}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#EF3038"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="18">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="ÓRDENES"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding TotalOrdenes}"
+                               FontSize="32"
+                               FontAttributes="Bold"
+                               TextColor="#EF3038"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+            <Label Text="Estadísticas financieras"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Border BackgroundColor="#202020"
+                    Stroke="#333333"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="18">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label Text="Importe de trabajos completados"
+                           TextColor="#AAAAAA"/>
+
+                    <Label Text="{Binding IngresosTotales,
+                           StringFormat='${0:N0} CLP'}"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="#22C55E"/>
+
+                    <BoxView HeightRequest="1"
+                             Color="#383838"/>
+
+                    <Label Text="Promedio por orden completada"
+                           TextColor="#AAAAAA"/>
+
+                    <Label Text="{Binding PromedioOrden,
+                           StringFormat='${0:N0} CLP'}"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="White"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Label Text="Estado de las órdenes"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10">
+
+                <Border BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="15">
+
+                    <VerticalStackLayout>
+
+                        <Label Text="Pendientes"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding OrdenesPendientes}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#60A5FA"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border Grid.Column="1"
+                        BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="15">
+
+                    <VerticalStackLayout>
+
+                        <Label Text="En proceso"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding OrdenesEnProceso}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#EAB308"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="15">
+
+                    <VerticalStackLayout>
+
+                        <Label Text="Completadas"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding OrdenesCompletadas}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#22C55E"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <Border Grid.Row="1"
+                        Grid.Column="1"
+                        BackgroundColor="#202020"
+                        Stroke="#333333"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="15">
+
+                    <VerticalStackLayout>
+
+                        <Label Text="Canceladas"
+                               TextColor="#AAAAAA"/>
+
+                        <Label Text="{Binding OrdenesCanceladas}"
+                               FontSize="28"
+                               FontAttributes="Bold"
+                               TextColor="#EF3038"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </Grid>
+
+            <Label Text="Accesos rápidos"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="10"
+                  RowSpacing="10">
+
+                <Button Text="Gestionar clientes"
+                        Command="{Binding IrClientesCommand}"
+                        BackgroundColor="#C71925"
+                        TextColor="White"/>
+
+                <Button Grid.Column="1"
+                        Text="Gestionar vehículos"
+                        Command="{Binding IrVehiculosCommand}"
+                        BackgroundColor="#C71925"
+                        TextColor="White"/>
+
+                <Button Grid.Row="1"
+                        Text="Gestionar servicios"
+                        Command="{Binding IrServiciosCommand}"
+                        BackgroundColor="#C71925"
+                        TextColor="White"/>
+
+                <Button Grid.Row="1"
+                        Grid.Column="1"
+                        Text="Gestionar órdenes"
+                        Command="{Binding IrOrdenesCommand}"
+                        BackgroundColor="#C71925"
+                        TextColor="White"/>
+
+            </Grid>
+
+            <Button Text="Actualizar estadísticas"
+                    Command="{Binding CargarDatosCommand}"
+                    IsEnabled="{Binding NoEstaOcupado}"
+                    BackgroundColor="#383838"
+                    TextColor="White"/>
+
+            <Label Text="JDM GARAGE • MANAGEMENT SYSTEM"
+                   FontSize="11"
+                   TextColor="#666666"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,10"/>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

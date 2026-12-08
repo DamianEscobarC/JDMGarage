@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="JDMGarage.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:JDMGarage.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.TabBarBackgroundColor="#181818"
+    Shell.TabBarForegroundColor="#EF3038"
+    Shell.TabBarTitleColor="#EF3038"
+    Shell.TabBarUnselectedColor="#AAAAAA"
+    Title="JDMGarage">
+
+    <TabBar>
+
+        <ShellContent
+            Title="Inicio"
+            ContentTemplate="{DataTemplate views:DashboardPage}"
+            Route="DashboardPage"/>
+
+        <ShellContent
+            Title="Clientes"
+            ContentTemplate="{DataTemplate views:ClientesPage}"
+            Route="ClientesPage"/>
+
+        <ShellContent
+            Title="Vehículos"
+            ContentTemplate="{DataTemplate views:VehiculosPage}"
+            Route="VehiculosPage"/>
+
+        <ShellContent
+            Title="Servicios"
+            ContentTemplate="{DataTemplate views:ServiciosPage}"
+            Route="ServiciosPage"/>
+
+        <ShellContent
+            Title="Órdenes"
+            ContentTemplate="{DataTemplate views:OrdenesPage}"
+            Route="OrdenesPage"/>
+
+    </TabBar>
+
+</Shell>

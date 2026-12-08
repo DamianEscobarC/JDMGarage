@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:JDMGarage.ViewModels"
+    xmlns:models="clr-namespace:JDMGarage.Models"
+    xmlns:behaviors="clr-namespace:JDMGarage.Behaviors"
+    x:Class="JDMGarage.Views.ClientesPage"
+    x:DataType="vm:ClientesViewModel"
+    x:Name="PaginaClientes"
+    BackgroundColor="#101010"
+    Title="Clientes"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingCommandBehavior
+            Command="{Binding BindingContext.CargarDatosCommand,
+            Source={x:Reference PaginaClientes},
+            x:DataType={x:Null}}"/>
+    </ContentPage.Behaviors>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="12">
+
+        <Label Grid.Row="0"
+               Text="GESTIÓN DE CLIENTES"
+               FontSize="28"
+               FontAttributes="Bold,Italic"
+               TextColor="#EF3038"/>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#202020"
+                Stroke="#333333"
+                StrokeShape="RoundRectangle 10"
+                Padding="15">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Datos del cliente"
+                       TextColor="White"
+                       FontSize="18"
+                       FontAttributes="Bold"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10"
+                      IsEnabled="{Binding NoEstaOcupado}">
+
+                    <Entry Placeholder="Nombre"
+                           Text="{Binding Nombre}"
+                           TextColor="White"
+                           PlaceholderColor="#AAAAAA"
+                           BackgroundColor="#151515"/>
+
+                    <Entry Grid.Column="1"
+                           Placeholder="Apellido"
+                           Text="{Binding Apellido}"
+                           TextColor="White"
+                           PlaceholderColor="#AAAAAA"
+                           BackgroundColor="#151515"/>
+
+                    <Entry Grid.Row="1"
+                           Placeholder="Teléfono"
+                           Text="{Binding Telefono}"
+                           Keyboard="Telephone"
+                           TextColor="White"
+                           PlaceholderColor="#AAAAAA"
+                           BackgroundColor="#151515"/>
+
+                    <Entry Grid.Row="1"
+                           Grid.Column="1"
+                           Placeholder="Correo electrónico"
+                           Text="{Binding Correo}"
+                           Keyboard="Email"
+                           TextColor="White"
+                           PlaceholderColor="#AAAAAA"
+                           BackgroundColor="#151515"/>
+
+                </Grid>
+
+                <Grid ColumnDefinitions="2*,*"
+                      ColumnSpacing="10">
+
+                    <Button Text="Guardar cliente"
+                            Command="{Binding GuardarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#C71925"
+                            TextColor="White"/>
+
+                    <Button Grid.Column="1"
+                            Text="Limpiar"
+                            Command="{Binding LimpiarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#383838"
+                            TextColor="White"/>
+
+                </Grid>
+
+                <Label Text="{Binding Mensaje}"
+                       TextColor="#FFB86C"/>
+
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="#EF3038"
+                    HeightRequest="25"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <SearchBar Grid.Row="2"
+                   Placeholder="Buscar cliente..."
+                   Text="{Binding Busqueda}"
+                   IsEnabled="{Binding NoEstaOcupado}"
+                   TextColor="White"
+                   PlaceholderColor="#AAAAAA"
+                   BackgroundColor="#202020"/>
+
+        <Label Grid.Row="3"
+               Text="Clientes registrados"
+               TextColor="White"
+               FontSize="20"
+               FontAttributes="Bold"/>
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Clientes}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="No se encontraron clientes."
+                       TextColor="#AAAAAA"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Cliente">
+
+                    <Border BackgroundColor="#202020"
+                            Stroke="#333333"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="15"
+                            Margin="0,0,0,8">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              ColumnSpacing="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="{Binding NombreCompleto}"
+                                       TextColor="White"
+                                       FontSize="17"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Telefono}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Correo}"
+                                       TextColor="#AAAAAA"/>
+
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Editar"
+                                    BackgroundColor="#383838"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaClientes},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EditarCommand,
+                                    Source={x:Reference PaginaClientes},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Grid.Column="2"
+                                    Text="Eliminar"
+                                    BackgroundColor="#8B151D"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaClientes},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EliminarCommand,
+                                    Source={x:Reference PaginaClientes},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

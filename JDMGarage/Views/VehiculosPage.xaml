@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:JDMGarage.ViewModels"
+    xmlns:models="clr-namespace:JDMGarage.Models"
+    xmlns:behaviors="clr-namespace:JDMGarage.Behaviors"
+    x:Class="JDMGarage.Views.VehiculosPage"
+    x:DataType="vm:VehiculosViewModel"
+    x:Name="PaginaVehiculos"
+    BackgroundColor="#101010"
+    Title="Vehículos"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Behaviors>
+        <behaviors:AppearingCommandBehavior
+            Command="{Binding BindingContext.CargarDatosCommand,
+            Source={x:Reference PaginaVehiculos},
+            x:DataType={x:Null}}"/>
+    </ContentPage.Behaviors>
+
+    <Grid Padding="20"
+          RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="12">
+
+        <Label Grid.Row="0"
+               Text="GESTIÓN DE VEHÍCULOS"
+               FontSize="28"
+               FontAttributes="Bold,Italic"
+               TextColor="#EF3038"/>
+
+        <Border Grid.Row="1"
+                BackgroundColor="#202020"
+                Stroke="#333333"
+                StrokeShape="RoundRectangle 10"
+                Padding="15">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Label Text="Datos del vehículo"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Picker Title="Seleccionar propietario"
+                        ItemsSource="{Binding Clientes}"
+                        SelectedItem="{Binding ClienteSeleccionado}"
+                        ItemDisplayBinding="{Binding NombreCompleto,
+                        x:DataType=models:Cliente}"
+                        IsEnabled="{Binding NoEstaOcupado}"
+                        BackgroundColor="#151515"
+                        TextColor="White"
+                        TitleColor="#AAAAAA"/>
+
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="Auto,Auto,Auto,Auto"
+                      ColumnSpacing="10"
+                      RowSpacing="10"
+                      IsEnabled="{Binding NoEstaOcupado}">
+
+                    <Entry Placeholder="Marca"
+                           Text="{Binding Marca}"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                    <Entry Grid.Column="1"
+                           Placeholder="Modelo"
+                           Text="{Binding Modelo}"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                    <Entry Grid.Row="1"
+                           Placeholder="Año"
+                           Text="{Binding Anio}"
+                           Keyboard="Numeric"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                    <Entry Grid.Row="1"
+                           Grid.Column="1"
+                           Placeholder="Patente"
+                           Text="{Binding Patente}"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                    <Entry Grid.Row="2"
+                           Placeholder="Motor"
+                           Text="{Binding Motor}"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                    <Entry Grid.Row="2"
+                           Grid.Column="1"
+                           Placeholder="Kilometraje"
+                           Text="{Binding Kilometraje}"
+                           Keyboard="Numeric"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                    <Entry Grid.Row="3"
+                           Grid.ColumnSpan="2"
+                           Placeholder="Color"
+                           Text="{Binding Color}"
+                           BackgroundColor="#151515"
+                           PlaceholderColor="#AAAAAA"
+                           TextColor="White"/>
+
+                </Grid>
+
+                <Grid ColumnDefinitions="2*,*"
+                      ColumnSpacing="10">
+
+                    <Button Text="Guardar vehículo"
+                            Command="{Binding GuardarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#C71925"
+                            TextColor="White"/>
+
+                    <Button Grid.Column="1"
+                            Text="Limpiar"
+                            Command="{Binding LimpiarCommand}"
+                            IsEnabled="{Binding NoEstaOcupado}"
+                            BackgroundColor="#383838"
+                            TextColor="White"/>
+
+                </Grid>
+
+                <Label Text="{Binding Mensaje}"
+                       TextColor="#FFB86C"/>
+
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="#EF3038"
+                    HeightRequest="25"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <SearchBar Grid.Row="2"
+                   Placeholder="Buscar marca, modelo o patente..."
+                   Text="{Binding Busqueda}"
+                   IsEnabled="{Binding NoEstaOcupado}"
+                   BackgroundColor="#202020"
+                   PlaceholderColor="#AAAAAA"
+                   TextColor="White"/>
+
+        <Label Grid.Row="3"
+               Text="Vehículos registrados"
+               FontSize="20"
+               FontAttributes="Bold"
+               TextColor="White"/>
+
+        <CollectionView Grid.Row="4"
+                        ItemsSource="{Binding Vehiculos}"
+                        SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label Text="No se encontraron vehículos."
+                       TextColor="#AAAAAA"/>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="models:Vehiculo">
+
+                    <Border BackgroundColor="#202020"
+                            Stroke="#333333"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="15"
+                            Margin="0,0,0,8">
+
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              ColumnSpacing="10">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="{Binding Marca}"
+                                       TextColor="#EF3038"
+                                       FontSize="12"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Modelo}"
+                                       TextColor="White"
+                                       FontSize="18"
+                                       FontAttributes="Bold"/>
+
+                                <Label Text="{Binding Motor,
+                                       StringFormat='Motor: {0}'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Anio,
+                                       StringFormat='Año: {0}'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Patente,
+                                       StringFormat='Patente: {0}'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Kilometraje,
+                                       StringFormat='{0:N0} km'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Color,
+                                       StringFormat='Color: {0}'}"
+                                       TextColor="#AAAAAA"/>
+
+                                <Label Text="{Binding Cliente.NombreCompleto,
+                                       StringFormat='Propietario: {0}'}"
+                                       TextColor="#DDDDDD"/>
+
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Editar"
+                                    BackgroundColor="#383838"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaVehiculos},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EditarCommand,
+                                    Source={x:Reference PaginaVehiculos},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                            <Button Grid.Column="2"
+                                    Text="Eliminar"
+                                    BackgroundColor="#8B151D"
+                                    TextColor="White"
+                                    VerticalOptions="Center"
+                                    IsEnabled="{Binding BindingContext.NoEstaOcupado,
+                                    Source={x:Reference PaginaVehiculos},
+                                    x:DataType={x:Null}}"
+                                    Command="{Binding BindingContext.EliminarCommand,
+                                    Source={x:Reference PaginaVehiculos},
+                                    x:DataType={x:Null}}"
+                                    CommandParameter="{Binding .}"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
